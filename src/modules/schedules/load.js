@@ -3,6 +3,7 @@
     Vai ser usado para carregar o agendamento do dia, baseado no dia atual.
 */
 import { scheduleFetchByDay } from "../../services/schedule-fetch-by-day.js";
+import { schedulesShow } from "./show.js";
 import { hoursLoad } from "../form/hours-load.js";
 
 // Seleciona o input de data.
@@ -15,7 +16,9 @@ export async function schedulesDay() {
 
   // Busca na API os agendamentos
   const dailySchedules = await scheduleFetchByDay({ date })
-  console.log(dailySchedules)
+
+  // Exibe os agendamentos
+  schedulesShow({ dailySchedules })
  
   // Renderiza as horas disponíveis
   hoursLoad({date})
