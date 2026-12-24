@@ -2,10 +2,10 @@ import { apiConfig } from "./api-config.js";
 
 export async function scheduleNew({ id, name, when }) {
   try {
-    await fetch(`${apiConfig.baseURL}/schedule`, {
+    await fetch(`${apiConfig.baseURL}/schedules`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/jason"
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({ id, name, when })
     })
@@ -15,4 +15,4 @@ export async function scheduleNew({ id, name, when }) {
     console.log(error)
     alert("Não foi possível agendar. tente novamente mais tarde.")
   }
-}
+} 

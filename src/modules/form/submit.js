@@ -3,6 +3,8 @@
 */
 import dayjs from "dayjs"
 
+import {scheduleNew} from "../../services/schedule-new.js"
+
 const form = document.querySelector("form")
 const clientName = document.getElementById("client")
 const selectedDate = document.getElementById("date")
@@ -16,7 +18,7 @@ selectedDate.value = inputToday
 // Definindo a data mínima como sendo a data atual.
 selectedDate.min = inputToday
 
-form.onsubmit = (event) => {
+form.onsubmit = async (event) => {
   // Previne o comportamento padrão do submit (carregar ao página ao enviar)
   event.preventDefault()
 
@@ -43,12 +45,11 @@ form.onsubmit = (event) => {
   
   // Insere a hora na data
   const when = dayjs(selectedDate.value).add(hour, "hour")
-  console.log(when)
 
   // Gera um ID.
    const id = new Date().getTime()
 
-    console.log({
+    await scheduleNew ({
       id,
       name,
       when,
