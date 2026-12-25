@@ -36,13 +36,10 @@ Aplicação web para agendamento de atendimentos em barbearias, com seleção de
 
 ## O que aprendi
 
-Durante o desenvolvimento deste projeto, pratiquei:
-
-- Organização do código em módulos ES.
-- Requisições HTTP com fetch e async/await (GET, POST e DELETE).
-- Manipulação de datas com Day.js.
-- Manipulação do DOM e gerenciamento de eventos.
-- Configuração do Webpack com loaders e plugins.
+- **Disponibilidade de horários:** cruzar os agendamentos do dia com a hora atual para bloquear horários ocupados ou passados.
+- **Erros de API:** o `fetch` não lança exceção em respostas como 404 ou 500, por isso é preciso verificar `response.ok`.
+- **Organização:** separar o código em módulos de interface, serviços e utilitários.
+- **Build:** configurar o Webpack com loaders e plugins.
 
 ## Como executar
 
@@ -90,3 +87,11 @@ O navegador abre automaticamente em http://localhost:3000.
 | `npm run server` | Inicia a API simulada, salvando os dados em `server.json` |
 | `npm run dev` | Inicia o servidor de desenvolvimento |
 | `npm run build` | Gera os arquivos do projeto na pasta `dist` |
+
+## Autor
+
+**Josemar Torres**
+
+Projeto desenvolvido durante um curso.
+
+[LinkedIn](https://www.linkedin.com/in/josemartorres/) · [GitHub](https://github.com/JosemarTorres)
