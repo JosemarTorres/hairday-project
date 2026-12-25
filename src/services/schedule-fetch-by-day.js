@@ -7,6 +7,10 @@ export async function scheduleFetchByDay({ date }) {
     // Faz a requisição.
     const response = await fetch(`${apiConfig.baseURL}/schedules`)
 
+    if (!response.ok) {
+      throw new Error(`Erro ao buscar: ${response.status}`)
+    }
+
     // Converte para JSON.
     const data = await response.json()
 
@@ -17,6 +21,8 @@ export async function scheduleFetchByDay({ date }) {
 
     return dailySchedules
   } catch (error) {
+    console.log(error)
     alert("Não foi possível buscar os agendamentos do dia selecionado.")
+    return []
   }
 }
