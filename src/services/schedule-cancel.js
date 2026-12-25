@@ -6,7 +6,7 @@ export async function scheduleCancel({ id }){
       method: "DELETE",
     })
 
- if (!response.ok) {
+    if (!response.ok) {
       throw new Error(`Erro ao cancelar: ${response.status}`)
     }
 
